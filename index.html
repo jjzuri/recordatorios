@@ -162,6 +162,15 @@ input[type=color]{padding:2px;height:36px;cursor:pointer}
 .pit .pn{grid-column:3/-1;color:#4a5150;font-size:10px}
 .pempty{font-family:var(--serif);font-style:italic;color:#b5ab96;font-size:12px}
 .pj{font-size:10px;color:#4a5150;font-style:italic;margin-top:6px;padding-top:5px;border-top:1px dotted var(--line);white-space:pre-wrap}
+#qRes{margin-top:6px;max-height:260px;overflow:auto}
+.qr{padding:7px 4px 7px 8px;border-top:1px dotted var(--line);border-left:3px solid var(--c);cursor:pointer;font-size:13px}
+.qr:hover{background:#f6efe0}
+.qr small{display:block;font:600 10px var(--mono);color:var(--muted);margin-top:2px}
+.qr mark{background:#f7e3a1;color:inherit;border-radius:2px}
+.overdue .o{align-items:center}
+.overdue .ot{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv{border:1px solid var(--teal);background:#fff;color:var(--teal);font:600 11px var(--sans);border-radius:3px;padding:3px 6px;cursor:pointer;white-space:nowrap}
+.mv:hover{background:var(--teal);color:#fff}
 .toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media print{
@@ -219,7 +228,7 @@ input[type=color]{padding:2px;height:36px;cursor:pointer}
 <div class="wrap">
   <header>
     <div>
-      <h1><span id="t1">Registro de</span> <em id="t2">recordatorios</em></h1>
+      <h1><span id="t1">Registro de</span> <em id="t2">recordatorios "juanjo"</em></h1>
       <div class="sub" id="hoyTxt"></div>
     </div>
     <div class="hstats">
@@ -239,6 +248,11 @@ input[type=color]{padding:2px;height:36px;cursor:pointer}
           <button class="btn sm" id="mNext" aria-label="Mes siguiente">›</button>
         </div>
         <div class="cal" id="cal"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Buscar</h3>
+        <input id="q" type="search" placeholder="Buscar recordatorio o nota…" autocomplete="off">
+        <div id="qRes"></div>
       </div>
       <div class="card" style="margin-top:16px">
         <h3>Filtrar por categoría</h3>
@@ -287,6 +301,7 @@ input[type=color]{padding:2px;height:36px;cursor:pointer}
         <button class="btn" id="bNotif">🔔 Activar avisos</button>
         <button class="btn" id="bCopy">Copiar día siguiente</button>
         <button class="btn" id="bExport">💾 Copia de seguridad</button>
+        <button class="btn" id="bShare">📤 Enviar copia</button>
         <button class="btn" id="bNasQuick">☁ Cargar desde el NAS</button>
         <button class="btn" id="pDay">🖨 Imprimir día</button>
         <button class="btn" id="pWeek">🖨 Imprimir semana</button>
@@ -312,14 +327,14 @@ input[type=color]{padding:2px;height:36px;cursor:pointer}
     <div class="psec">1 · Guardar una copia</div>
     <p class="xhelp">Pulsa <b>Copiar</b>, abre el Bloc de notas (o Notas en el móvil), pega con <b>Ctrl+V</b> y guarda el archivo, por ejemplo en tu NAS como <code>recordatorios.txt</code>.</p>
     <textarea id="bkOut" readonly rows="4" style="font:11px var(--mono)"></textarea>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn primary" id="bkCopy">📋 Copiar</button><span class="xhelp" id="bkInfo" style="align-self:center;margin:0"></span></div>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn primary" id="bkCopy">📋 Copiar</button><button class="btn" id="bkGmail">✉ Copiar y abrir Gmail</button><span class="xhelp" id="bkInfo" style="align-self:center;margin:0"></span></div>
     <div class="psec">2 · Restaurar una copia</div>
     <button class="btn primary" id="bkNas" style="width:100%;margin-bottom:10px">☁ Cargar desde el NAS</button>
-    <p class="xhelp">Lee el archivo <code>recordatorios.txt</code> que esté en la misma carpeta que esta página. O pega aquí el texto y pulsa <b>Restaurar</b>. Sustituye lo que hay ahora en este dispositivo.</p>
+    <p class="xhelp">Lee el archivo <code>recordatorios.txt</code> que esté en la misma carpeta que esta página. O pega aquí el texto y elige:<br><b>Combinar</b>: junta la copia con lo que hay en este dispositivo, sin borrar nada (ideal entre móvil y ordenador).<br><b>Restaurar</b>: sustituye todo lo de este dispositivo por la copia.</p>
     <textarea id="bkIn" rows="4" style="font:11px var(--mono)" placeholder="Pega aquí tu copia…"></textarea>
     <div class="pfoot">
       <label class="btn" style="flex-direction:row;font:600 13px var(--sans);text-transform:none;letter-spacing:0;color:var(--ink)">Abrir archivo…<input type="file" id="bImport" accept=".json,.txt" hidden></label>
-      <span style="display:flex;gap:8px"><button class="btn" id="bkClose">Cerrar</button><button class="btn primary" id="bkRestore">Restaurar</button></span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkClose">Cerrar</button><button class="btn" id="bkRestore">Restaurar</button><button class="btn primary" id="bkMerge">Combinar</button></span>
     </div>
     <div class="psec">3 · Llevar la página a tu NAS (para el móvil)</div>
     <p class="xhelp">Copia la página completa, pégala en el Bloc de notas y guárdala como <code>index.html</code> en la carpeta <b>Web › registro</b> de tu NAS. Tus datos no van incluidos: pásalos luego con la copia del paso 1.</p>
@@ -346,11 +361,14 @@ input[type=color]{padding:2px;height:36px;cursor:pointer}
 
 <script>
 const DEF_CATS={personal:["Personal","#d2492a"],trabajo:["Trabajo","#3b6ea8"],salud:["Salud","#1f6f68"],hogar:["Hogar","#c99a2e"],finanzas:["Finanzas","#7a4a7e"],otros:["Otros","#6b726f"]};
-const DEF_CFG={t1:"Registro de",t2:"recordatorios",acc:"#d2492a",teal:"#1f6f68"};
+const DEF_CFG={t1:"Registro de",t2:"recordatorios \"juanjo\"",acc:"#d2492a",teal:"#1f6f68"};
 const KEY="dia_recordatorios_v1";
 let db=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"done":{},"journal":{}}');
 if(!db.cats)db.cats=JSON.parse(JSON.stringify(DEF_CATS));
 if(!db.cfg)db.cfg={...DEF_CFG};
+if(!db.deleted)db.deleted={};
+if(!db.skip)db.skip={};
+if(db.cfg.t1==="Registro de"&&db.cfg.t2==="recordatorios")db.cfg.t2=DEF_CFG.t2;
 let CATS=db.cats;
 const hx=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const catOf=k=>CATS[k]||["Sin categoría","#6b726f"];
@@ -365,6 +383,7 @@ let sel=TODAY, month=new Date(), filter=new Set(Object.keys(CATS));
 const fmt=(d,o)=>d.toLocaleDateString("es-ES",o);
 
 function occurs(it,day){
+  if(db.skip&&db.skip[it.id+"|"+day]) return false;
   if(day<it.date) return false;
   if(it.until && day>it.until) return false;
   const a=parse(it.date),b=parse(day);
@@ -427,7 +446,8 @@ function renderDay(){
       const repTxt={no:"",diario:"↻ diario",laborables:"↻ lun a vie",semanal:"↻ semanal",mensual:"↻ mensual"}[it.rep];
       e.innerHTML=`<button class="chk" title="Completar">${done?"✓":""}</button>
         <div><div class="t"></div><div class="meta">${it.time?`<span>${it.time}</span>`:""}<span class="tag">${hx(cn)}</span>${it.pri!=="normal"?`<span class="tag ${it.pri}">${it.pri}</span>`:""}${repTxt?`<span>${repTxt}</span>`:""}</div>${it.notes?`<div class="n"></div>`:""}</div>
-        <div class="acts"><button class="ic" data-a="e" title="Editar">✎</button><button class="ic" data-a="d" title="Eliminar">✕</button></div>`;
+        <div class="acts"><button class="ic" data-a="c" title="Añadir al calendario con alarma">📅</button><button class="ic" data-a="e" title="Editar">✎</button><button class="ic" data-a="d" title="Eliminar">✕</button></div>`;
+      e.querySelector('[data-a="c"]').onclick=()=>toCalendar(it);
       e.querySelector(".t").textContent=it.title;
       if(it.notes)e.querySelector(".n").textContent=it.notes;
       e.querySelector(".chk").onclick=()=>{const k=it.id+"|"+sel;db.done[k]?delete db.done[k]:db.done[k]=Date.now();save();renderAll()};
@@ -455,11 +475,14 @@ function overdueList(){
 }
 function renderSide(){
   const od=overdueList();
-  $("overdue").innerHTML=od.length?"":`<div style="color:var(--muted);font-size:13px">Todo al día ✓</div>`;
+  $("overdue").innerHTML=od.length?`<button class="btn sm" id="odAll" style="width:100%;margin-bottom:6px">→ Mover todo a hoy</button>`:`<div style="color:var(--muted);font-size:13px">Todo al día ✓</div>`;
+  if(od.length)$("odAll").onclick=()=>{if(!confirm(`¿Mover ${od.length} recordatorio(s) atrasados a hoy?`))return;od.forEach(([k,it])=>postpone(k,it,true));save();renderAll();toast(`${od.length} movidos a hoy`)};
   od.slice(0,8).forEach(([k,it])=>{
     const o=document.createElement("div");o.className="o";
-    o.innerHTML=`<span></span><span style="color:var(--muted);font-family:var(--mono);font-size:11px">${fmt(parse(k),{day:"numeric",month:"short"})}</span>`;
-    o.firstChild.textContent=it.title;o.onclick=()=>{sel=k;month=parse(k);renderAll()};$("overdue").appendChild(o);
+    o.innerHTML=`<span class="ot"></span><span style="display:flex;gap:6px;align-items:center;flex:none"><span style="color:var(--muted);font-family:var(--mono);font-size:11px">${fmt(parse(k),{day:"numeric",month:"short"})}</span><button class="mv" title="Mover a hoy">→ hoy</button></span>`;
+    o.querySelector(".ot").textContent=it.title;o.onclick=()=>{sel=k;month=parse(k);renderAll()};
+    o.querySelector(".mv").onclick=ev=>{ev.stopPropagation();postpone(k,it);save();renderAll();toast("Movido a hoy")};
+    $("overdue").appendChild(o);
   });
   if(od.length>8)$("overdue").insertAdjacentHTML("beforeend",`<div style="font-size:12px;color:var(--muted);padding-top:6px">y ${od.length-8} más…</div>`);
   const t=forDay(TODAY);$("sHoy").textContent=t.filter(i=>!isDone(i,TODAY)).length;
@@ -582,7 +605,7 @@ applyCfg();
 $("form").onsubmit=e=>{
   e.preventDefault();
   const id=$("fId").value;
-  const data={title:$("fT").value.trim(),time:$("fH").value,cat:$("fC").value,pri:$("fP").value,rep:$("fR").value,notes:$("fN").value.trim()};
+  const data={title:$("fT").value.trim(),time:$("fH").value,cat:$("fC").value,pri:$("fP").value,rep:$("fR").value,notes:$("fN").value.trim(),upd:Date.now()};
   if(!data.title)return;
   if(id){Object.assign(db.items.find(i=>i.id===id),data);toast("Recordatorio actualizado")}
   else{db.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:sel,...data});toast("Recordatorio añadido")}
@@ -592,9 +615,9 @@ function edit(it){$("fId").value=it.id;$("fT").value=it.title;$("fH").value=it.t
 function del(it){
   if(it.rep!=="no"){
     if(confirm("Es un recordatorio que se repite. ¿Eliminarlo solo desde este día en adelante? (Cancelar = no eliminar)")){
-      if(sel===it.date)db.items=db.items.filter(i=>i.id!==it.id);else it.until=iso(addDays(parse(sel),-1));
+      if(sel===it.date){db.items=db.items.filter(i=>i.id!==it.id);db.deleted[it.id]=Date.now()}else{it.until=iso(addDays(parse(sel),-1));it.upd=Date.now()}
     }else return;
-  }else db.items=db.items.filter(i=>i.id!==it.id);
+  }else{db.items=db.items.filter(i=>i.id!==it.id);db.deleted[it.id]=Date.now()}
   save();renderAll();toast("Eliminado");
 }
 $("journal").oninput=e=>{db.journal[sel]=e.target.value;save()};
@@ -606,7 +629,7 @@ $("mNext").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1)
 $("bCopy").onclick=()=>{
   const next=iso(addDays(parse(sel),1));
   const pend=forDay(sel).filter(i=>i.rep==="no"&&!isDone(i,sel));
-  pend.forEach(i=>db.items.push({...i,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:next}));
+  pend.forEach(i=>db.items.push({...i,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:next,upd:Date.now()}));
   save();renderAll();toast(pend.length?`${pend.length} pendiente(s) copiados a mañana`:"No hay pendientes únicos que copiar");
 };
 $("bExport").onclick=()=>{
@@ -626,7 +649,7 @@ function restoreFrom(t){
   let d;try{d=JSON.parse(String(t).trim())}catch{return toast("El texto no es una copia válida")}
   if(!d||!Array.isArray(d.items))return toast("El texto no es una copia válida");
   if(!confirm(`¿Restaurar ${d.items.length} recordatorios? Se sustituirá lo que hay ahora en este dispositivo.`))return;
-  db={items:d.items,done:d.done||{},journal:d.journal||{},cats:d.cats||JSON.parse(JSON.stringify(DEF_CATS)),cfg:d.cfg||{...DEF_CFG}};
+  db={items:d.items,done:d.done||{},journal:d.journal||{},cats:d.cats||JSON.parse(JSON.stringify(DEF_CATS)),cfg:d.cfg||{...DEF_CFG},deleted:d.deleted||{},skip:d.skip||{},lastBackup:db.lastBackup};
   CATS=db.cats;filter=new Set(Object.keys(CATS));save();applyCfg();renderAll();
   $("bkOvl").classList.remove("open");toast("Copia restaurada");
 }
@@ -641,6 +664,148 @@ $("bkPage").onclick=async()=>{
   const sel2=()=>{ta.focus();ta.select();let ok=false;try{ok=document.execCommand("copy")}catch{}done(ok)};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(src).then(()=>done(true)).catch(sel2);else sel2();
 };
+/* ---------- mover atrasados ---------- */
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function postpone(k,it,silent){
+  const now=Date.now();
+  if(it.rep==="no"){it.date=TODAY;it.upd=now}
+  else{
+    db.skip[it.id+"|"+k]=now;
+    const c={...it,id:newId(),rep:"no",date:TODAY,upd:now};delete c.until;
+    db.items.push(c);
+  }
+}
+
+/* ---------- calendario con alarma (.ics) ---------- */
+function icsEsc(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+function toCalendar(it){
+  if(confirm("¿Añadir a Google Calendar?\n\nAceptar = Google Calendar\nCancelar = archivo para Outlook u otro calendario"))return toGCal(it);
+  toIcs(it);
+}
+function toGCal(it){
+  const p2=n=>String(n).padStart(2,"0"),d=it.date.replace(/-/g,"");
+  let dates;
+  if(it.time){
+    const[h,m]=it.time.split(":").map(Number);const st=new Date(...it.date.split("-").map((v,i)=>i===1?v-1:+v),h,m),en=new Date(st.getTime()+30*60000);
+    const f=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;
+    dates=`${f(st)}/${f(en)}`;
+  }else dates=`${d}/${iso(addDays(parse(it.date),1)).replace(/-/g,"")}`;
+  const rr={diario:"FREQ=DAILY",laborables:"FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",semanal:"FREQ=WEEKLY",mensual:"FREQ=MONTHLY"}[it.rep];
+  const p=new URLSearchParams({action:"TEMPLATE",text:(it.pri==="alta"?"! ":"")+it.title,dates,details:(it.notes?it.notes+"\n\n":"")+"Categoría: "+catOf(it.cat)[0]});
+  if(it.time)p.set("ctz",Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Madrid");
+  if(rr)p.set("recur","RRULE:"+rr+(it.until?";UNTIL="+it.until.replace(/-/g,""):""));
+  const w=window.open("https://calendar.google.com/calendar/render?"+p.toString(),"_blank");
+  toast(w?"📅 Pulsa Guardar en Google Calendar. El aviso llega al móvil":"Permite las ventanas emergentes para abrir Google Calendar");
+}
+function toIcs(it){
+  const p2=n=>String(n).padStart(2,"0");
+  const d=it.date.replace(/-/g,"");
+  const now=new Date(),stamp=`${now.getUTCFullYear()}${p2(now.getUTCMonth()+1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Registro de recordatorios//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
+    `UID:${it.id}@registro-recordatorios`,`DTSTAMP:${stamp}`];
+  if(it.time){
+    const[h,m]=it.time.split(":").map(Number);const end=new Date(2000,0,1,h,m+30);
+    const endDay=end.getDate()>1?iso(addDays(parse(it.date),1)).replace(/-/g,""):d;
+    L.push(`DTSTART:${d}T${p2(h)}${p2(m)}00`,`DTEND:${endDay}T${p2(end.getHours())}${p2(end.getMinutes())}00`);
+  }else{
+    L.push(`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${iso(addDays(parse(it.date),1)).replace(/-/g,"")}`);
+  }
+  const rr={diario:"FREQ=DAILY",laborables:"FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",semanal:"FREQ=WEEKLY",mensual:"FREQ=MONTHLY"}[it.rep];
+  if(rr)L.push(`RRULE:${rr}${it.until?";UNTIL="+it.until.replace(/-/g,"")+"T235959":""}`);
+  L.push(`SUMMARY:${icsEsc((it.pri==="alta"?"! ":"")+it.title)}`);
+  if(it.notes)L.push(`DESCRIPTION:${icsEsc(it.notes)}`);
+  L.push(`CATEGORIES:${icsEsc(catOf(it.cat)[0])}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsEsc(it.title)}`,
+    `TRIGGER:${it.time?"-PT0M":"PT9H"}`,"END:VALARM","END:VEVENT","END:VCALENDAR");
+  const blob=new Blob([L.join("\r\n")],{type:"text/calendar;charset=utf-8"});
+  const name=(it.title.replace(/[^\wáéíóúñü ]+/gi,"").trim().slice(0,40)||"recordatorio")+".ics";
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  toast(it.time?`📅 Ábrelo para añadirlo con alarma a las ${it.time}`:"📅 Ábrelo para añadirlo (aviso a las 9:00)");
+}
+
+/* ---------- buscar ---------- */
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function nextDate(it){
+  for(let i=0;i<400;i++){const k=iso(addDays(new Date(),i));if(occurs(it,k))return k}
+  return null;
+}
+$("q").oninput=()=>{
+  const q=norm($("q").value.trim()),R=$("qRes");R.innerHTML="";
+  if(q.length<2)return;
+  const res=db.items.filter(it=>norm(it.title).includes(q)||norm(it.notes).includes(q)).slice(0,30);
+  if(!res.length){R.innerHTML=`<div class="xhelp">Sin resultados</div>`;return}
+  const rep={no:"",diario:" · ↻ diario",laborables:" · ↻ lun a vie",semanal:" · ↻ semanal",mensual:" · ↻ mensual"};
+  res.forEach(it=>{
+    const nx=nextDate(it),go=nx||it.date;
+    const r=document.createElement("div");r.className="qr";r.style.setProperty("--c",catOf(it.cat)[1]);
+    r.innerHTML=`<span></span><small>${nx?(nx===TODAY?"Hoy":"Próximo: "+fmt(parse(nx),{weekday:"short",day:"numeric",month:"short"})):"Fue el "+fmt(parse(it.date),{day:"numeric",month:"short",year:"numeric"})}${it.time?" · "+it.time:""}${rep[it.rep]}</small>`;
+    r.firstChild.textContent=it.title;
+    r.onclick=()=>{sel=go;month=parse(go);if(view!=="day")setView("day");else renderAll()};
+    R.appendChild(r);
+  });
+};
+
+/* ---------- enviar copia ---------- */
+const backupText=()=>JSON.stringify({app:"registro_recordatorios",version:2,fecha:new Date().toISOString(),...db});
+const markBackup=()=>{db.lastBackup=Date.now();save()};
+$("bShare").onclick=async()=>{
+  const text=backupText();
+  if(navigator.share){
+    try{await navigator.share({title:"Copia de recordatorios",text});markBackup();toast("Copia enviada")}
+    catch(e){if(e&&e.name!=="AbortError"){$("bExport").click();toast("Pulsa 📋 Copiar y envíatela por correo")}}
+  }else{
+    $("bExport").click();
+    toast("En el ordenador: pulsa 📋 Copiar y pégala en un correo");
+  }
+};
+$("bkCopy").addEventListener("click",markBackup);
+$("bkGmail").onclick=()=>{
+  const ta=$("bkOut");ta.value=backupText();
+  const open=()=>{
+    const su="Copia recordatorios "+fmt(new Date(),{day:"numeric",month:"short",year:"numeric"});
+    const w=window.open("https://mail.google.com/mail/?view=cm&fs=1&su="+encodeURIComponent(su),"_blank");
+    toast(w?"Copia copiada. En Gmail, pega en el mensaje y envíatelo":"Permite las ventanas emergentes para abrir Gmail");
+  };
+  const fb=()=>{ta.select();try{document.execCommand("copy")}catch{}markBackup();open()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(ta.value).then(()=>{markBackup();open()}).catch(fb);else fb();
+};
+$("bExport").addEventListener("click",()=>{
+  const lb=db.lastBackup;
+  $("bkInfo").textContent+=lb?` · Última copia: ${fmt(new Date(lb),{day:"numeric",month:"short"})}`:" · Aún sin copias";
+});
+(()=>{const lb=db.lastBackup,days=lb?Math.floor((Date.now()-lb)/864e5):null;
+  if(db.items.length>3&&(days===null||days>=7))setTimeout(()=>toast(days===null?"💾 Consejo: haz tu primera copia con 📤 Enviar copia":`💾 Hace ${days} días de tu última copia`),1200)})();
+
+/* ---------- combinar copias ---------- */
+function mergeFrom(t){
+  let d;try{d=JSON.parse(String(t).trim())}catch{return toast("El texto no es una copia válida")}
+  if(!d||!Array.isArray(d.items))return toast("El texto no es una copia válida");
+  if(!confirm(`¿Combinar la copia (${d.items.length} recordatorios) con lo que hay en este dispositivo? No se borra nada tuyo.`))return;
+  const del={...db.deleted};Object.entries(d.deleted||{}).forEach(([k,v])=>{del[k]=Math.max(del[k]||0,v)});
+  const map=new Map(db.items.map(i=>[i.id,i]));let nuevos=0,act=0;
+  d.items.forEach(inc=>{
+    if(del[inc.id])return;
+    const loc=map.get(inc.id);
+    if(!loc){map.set(inc.id,inc);nuevos++}
+    else if((inc.upd||0)>(loc.upd||0)){map.set(inc.id,inc);act++}
+  });
+  Object.keys(del).forEach(id=>map.delete(id));
+  db.items=[...map.values()];db.deleted=del;
+  Object.assign(db.done,d.done||{});
+  Object.assign(db.skip,d.skip||{});
+  Object.entries(d.journal||{}).forEach(([k,v])=>{
+    const a=(db.journal[k]||"").trim(),b=String(v||"").trim();
+    if(!b||a===b||a.includes(b))return;
+    db.journal[k]=!a||b.includes(a)?b:a+"\n— \n"+b;
+  });
+  Object.entries(d.cats||{}).forEach(([k,v])=>{if(!CATS[k]){CATS[k]=v;filter.add(k)}});
+  db.cats=CATS;save();applyCfg();renderAll();
+  $("bkOvl").classList.remove("open");
+  toast(`Combinado: ${nuevos} nuevos, ${act} actualizados`);
+}
+$("bkMerge").onclick=()=>{if(!$("bkIn").value.trim())return toast("Pega primero el texto de tu copia");mergeFrom($("bkIn").value)};
+
 async function loadFromNas(){
   if(location.protocol!=="http:"&&location.protocol!=="https:")return toast("Abre la página desde el NAS para usar este botón");
   let r;
